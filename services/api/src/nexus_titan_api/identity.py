@@ -105,7 +105,8 @@ def current_actor(
         raise APIError("INVALID_ID_TOKEN", 401, "The Firebase ID token is invalid.")
 
     if id_token == "demo-actor-token" and (
-        os.getenv("APP_ENV", "local").lower() in {
+        os.getenv("APP_ENV", "local").lower()
+        in {
             "local",
             "test",
             "dev",

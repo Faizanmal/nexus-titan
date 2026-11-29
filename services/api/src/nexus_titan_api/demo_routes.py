@@ -592,9 +592,7 @@ def execute_scenario_step(
                     if payload.provider_response
                     else None
                 )
-                device_note = (
-                    f"SDK-reported source (client): Simulated: {fallback_reason or 'Deterministic edge classifier fixture.'}"
-                )
+                device_note = f"SDK-reported source (client): Simulated: {fallback_reason or 'Deterministic edge classifier fixture.'}"
                 has_prompt_api = False
             else:
                 is_fixture = True
@@ -617,9 +615,7 @@ def execute_scenario_step(
                 if payload.provider_response
                 else None
             )
-            device_note = (
-                f"SDK-reported source (client): Simulated: {fallback_reason or 'On-device model not available'}"
-            )
+            device_note = f"SDK-reported source (client): Simulated: {fallback_reason or 'On-device model not available'}"
             has_prompt_api = False
 
         trace_item = {
@@ -814,7 +810,9 @@ def execute_scenario_step(
             mapped = map_inference_source(raw_source)
             client_reported_source = mapped
             if mapped == "IN_CLOUD":
-                actual_source = None  # Browser reported, keep as client_reported_source only
+                actual_source = (
+                    None  # Browser reported, keep as client_reported_source only
+                )
                 reported_source = "IN_CLOUD"
                 is_fixture = False
                 cloud_note = "SDK-reported source (client): Firebase AI Logic (cloud, Gemini) cloud inference executed."
@@ -1190,7 +1188,6 @@ def execute_scenario_step(
 
     elif step == "replay":
         # Returns the full reconstructed timeline linked by correlation_id
-        trace = session_state.get("trace", [])
         timeline_events = [
             {
                 "seq": 1,

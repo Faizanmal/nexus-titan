@@ -13,6 +13,7 @@ Acceptance criteria verified:
 from __future__ import annotations
 
 from unittest.mock import MagicMock
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -24,7 +25,9 @@ from nexus_titan_api.models import Membership
 
 @pytest.fixture
 def auth_actor():
-    return Actor(uid="judge-evaluator-01", email="judge@nexus-titan.test", email_verified=True)
+    return Actor(
+        uid="judge-evaluator-01", email="judge@nexus-titan.test", email_verified=True
+    )
 
 
 @pytest.fixture
@@ -55,7 +58,9 @@ def test_credentials_configured_with_fixture_response(client, monkeypatch):
     when executing a fixture. Provenance must remain MOCK_EXPLICITLY_LABELED and actual_source None.
     """
     monkeypatch.setenv("FIREBASE_API_KEY", "AIzaSyFakeKeyConfiguredInHostEnv123456")
-    monkeypatch.setenv("NEXT_PUBLIC_FIREBASE_API_KEY", "AIzaSyFakeKeyConfiguredInHostEnv123456")
+    monkeypatch.setenv(
+        "NEXT_PUBLIC_FIREBASE_API_KEY", "AIzaSyFakeKeyConfiguredInHostEnv123456"
+    )
 
     resp = client.post(
         "/v1/demo/scenario/step",
@@ -69,11 +74,16 @@ def test_credentials_configured_with_fixture_response(client, monkeypatch):
     data = resp.json()
 
     # Crucial assertion: Configuration-based claims of IN_CLOUD execution are eliminated
-    assert data["actual_source"] is None, "Credentials in env must not claim actual cloud execution"
+    assert (
+        data["actual_source"] is None
+    ), "Credentials in env must not claim actual cloud execution"
     assert data["reported_source"] == "MOCK_EXPLICITLY_LABELED"
     assert data["is_fixture"] is True
     assert data["masquerading_prevented"] is True
-    assert "Configuration presence does not claim cloud execution" in data["provenance_note"]
+    assert (
+        "Configuration presence does not claim cloud execution"
+        in data["provenance_note"]
+    )
 
     # Verify trace item
     trace = data["source_trace"]
@@ -96,7 +106,9 @@ def test_successful_provider_output_derives_correct_attribution(client):
     )
     assert resp_cloud.status_code == 200
     d_cloud = resp_cloud.json()
-    assert d_cloud["actual_source"] is None, "Don't set actual_source to IN_CLOUD from browser's word"
+    assert (
+        d_cloud["actual_source"] is None
+    ), "Don't set actual_source to IN_CLOUD from browser's word"
     assert d_cloud["reported_source"] == "IN_CLOUD"
     assert d_cloud["client_reported_source"] == "IN_CLOUD"
     assert d_cloud["is_fixture"] is False
@@ -143,7 +155,9 @@ def test_fixture_run_yields_mock_plus_fallback_reason(client):
     assert data["reported_source"] == "MOCK_EXPLICITLY_LABELED"
     assert data["client_reported_source"] is None
     assert data["is_fixture"] is True
-    assert "Simulated: Firebase Auth currentUser not signed in" in data["provenance_note"]
+    assert (
+        "Simulated: Firebase Auth currentUser not signed in" in data["provenance_note"]
+    )
     assert "verified" not in data["provenance_note"].lower()
 
 
@@ -289,7 +303,9 @@ def test_errors_do_not_reuse_or_append_trace(client):
     trace = replay_resp.json()["full_source_trace"]
     steps_in_trace = [t["step"] for t in trace]
     assert "baseline" in steps_in_trace
-    assert "cloud_inference" not in steps_in_trace, "Failed step must not append to trace"
+    assert (
+        "cloud_inference" not in steps_in_trace
+    ), "Failed step must not append to trace"
 
 
 def test_fixture_claims_clarified(client):
@@ -297,7 +313,11 @@ def test_fixture_claims_clarified(client):
     # Solver scenarios
     r_solv = client.post(
         "/v1/demo/scenario/step",
-        json={"step": "solver_scenarios", "session_id": "sess-claim-01", "correlation_id": "corr-claim-01"},
+        json={
+            "step": "solver_scenarios",
+            "session_id": "sess-claim-01",
+            "correlation_id": "corr-claim-01",
+        },
     )
     assert r_solv.status_code == 200
     d_solv = r_solv.json()
@@ -310,7 +330,11 @@ def test_fixture_claims_clarified(client):
     # Peer transfer
     r_peer = client.post(
         "/v1/demo/scenario/step",
-        json={"step": "peer_transfer", "session_id": "sess-claim-02", "correlation_id": "corr-claim-02"},
+        json={
+            "step": "peer_transfer",
+            "session_id": "sess-claim-02",
+            "correlation_id": "corr-claim-02",
+        },
     )
     assert r_peer.status_code == 200
     d_peer = r_peer.json()
