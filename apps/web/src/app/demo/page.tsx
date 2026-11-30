@@ -331,6 +331,9 @@ export default function DemoPage() {
       void syncPendingOfflineOutbox();
     }
     setError((prev) => (prev.includes("NETWORK_OFFLINE") ? "" : prev));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("nexus-network-simulation", { detail: { isOffline: nextOffline } }));
+    }
   }, [syncPendingOfflineOutbox]);
 
   // Maintain live sanitized preview and revoke consent if evidence changes
@@ -666,8 +669,11 @@ export default function DemoPage() {
           setStageProgress("Step 3/3: evidence_capture…");
           await runStep("evidence_capture");
         } else if (stage === 2) {
+          handleSetOffline(true);
           setStageProgress("Step 1/1: local_ai_offline…");
           await runStep("local_ai_offline");
+          setStageProgress("");
+          setOfflineOutboxStatus("pending");
         } else if (stage === 3) {
           if (isOffline) {
             setError("NETWORK_OFFLINE: Cloud handoff blocked while in offline simulation. Switch network to online to proceed.");
@@ -702,7 +708,7 @@ export default function DemoPage() {
         setStageProgress("");
       }
     },
-    [runStep, busy, runningStage, isOffline, syncPendingOfflineOutbox]
+    [runStep, busy, runningStage, isOffline, syncPendingOfflineOutbox, handleSetOffline]
   );
 
   // Judge onboarding action
@@ -1284,6 +1290,9 @@ export default function DemoPage() {
                 onClick={() => {
                   setActiveStage(item.stage);
                   setActiveStep(item.activeStepTarget);
+                  if (item.stage === 2) {
+                    handleSetOffline(true);
+                  }
                 }}
                 className={`flex flex-col items-start rounded-lg border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                   isCurrent
@@ -1448,7 +1457,10 @@ export default function DemoPage() {
                   )}
                   <div className="flex justify-end pt-1">
                     <button
-                      onClick={() => setActiveStage(2)}
+                      onClick={() => {
+                        setActiveStage(2);
+                        handleSetOffline(true);
+                      }}
                       className="rounded bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                       Proceed to Stage 2: Offline Local AI →
