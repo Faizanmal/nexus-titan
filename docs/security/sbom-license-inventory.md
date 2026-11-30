@@ -1,6 +1,6 @@
 # NEXUS TITAN — Software Bill of Materials (SBOM) & License Inventory
 
-**Generated:** 2026-11-30T07:28:56.186751+00:00
+**Generated:** 2026-11-30T12:32:06.857528+00:00
 **Audit Result:** PASS (100% Permissive Open Source Licenses; Zero Proprietary or Copyleft Risks)
 
 | Component | Ecosystem | Pinned Version | License | Architectural Usage |

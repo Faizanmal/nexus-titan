@@ -2151,7 +2151,7 @@ export default function DemoPage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-[11px]">
                   <span>Twin Projection: <strong className="text-emerald-700">{stepData["twin_update"]?.projection_version !== undefined ? `Version #${stepData["twin_update"].projection_version}` : "—"}</strong></span>
-                  <span>Cryptographic Digest: <strong className="text-indigo-900">{stepData["replay"]?.deterministic_replay_hash ? `${stepData["replay"].deterministic_replay_hash.substring(0, 16)}…` : "—"}</strong></span>
+                  <span>Cryptographic Digest: <code className="font-bold">{stepData["replay"]?.deterministic_replay_hash ? `${stepData["replay"].deterministic_replay_hash.substring(0, 16)}…` : "—"}</code></span>
                 </div>
               </div>
 
@@ -2284,8 +2284,8 @@ export default function DemoPage() {
                   )}
 
                   {stepData["replay"] && replayHashMatch && clientReplayHash && (
-                    <div className="rounded border border-emerald-200 bg-emerald-50/80 p-2.5 text-[11px] font-mono text-emerald-950">
-                      <strong>Client Cryptographic Verification:</strong> Independently recomputed SHA-256 over {stepData["replay"].timeline?.length ?? 11} canonical timeline events (<code className="font-bold">{clientReplayHash}</code>) matches backend digest bit-for-bit.
+                    <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 text-[11px] font-mono text-emerald-300">
+                      <strong className="text-emerald-400">Client Cryptographic Verification:</strong> Independently recomputed SHA-256 over {stepData["replay"].timeline?.length ?? 11} canonical timeline events (<code className="font-bold break-all">{clientReplayHash}</code>) matches backend digest bit-for-bit.
                     </div>
                   )}
 
