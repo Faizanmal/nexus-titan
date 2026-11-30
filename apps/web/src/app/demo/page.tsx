@@ -1292,6 +1292,8 @@ export default function DemoPage() {
                   setActiveStep(item.activeStepTarget);
                   if (item.stage === 2) {
                     handleSetOffline(true);
+                  } else if (item.stage >= 3 && isOffline) {
+                    handleSetOffline(false);
                   }
                 }}
                 className={`flex flex-col items-start rounded-lg border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
@@ -1769,10 +1771,13 @@ export default function DemoPage() {
 
                   <div className="flex justify-end pt-1">
                     <button
-                      onClick={() => setActiveStage(3)}
+                      onClick={() => {
+                        setActiveStage(3);
+                        handleSetOffline(false);
+                      }}
                       className="rounded bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
-                      Proceed to Stage 3: Approved Cloud Handoff →
+                      Proceed to Stage 3: Approved Cloud Handoff (Reconnect Network) →
                     </button>
                   </div>
                 </div>
@@ -1792,7 +1797,18 @@ export default function DemoPage() {
                   Review the stripped restricted fields versus permitted telemetry fields. Authorize operator consent with cryptographic SHA-256 consent digest, verify exactly-once Ed25519 canonical synchronization, and run Firebase AI Logic (cloud, Gemini) for systemic root cause analysis.{stepData["cloud_inference"]?.client_provider_response?.observed_source ? ` Masquerading Prevented: verified via SDK-reported client provenance (${String(stepData["cloud_inference"].client_provider_response.observed_source)}).` : ""}
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-[11px]">
-                  <span>Network: <strong className={isOffline ? "text-amber-800" : "text-emerald-700"}>{isOffline ? "OFFLINE (Airgapped / Isolated)" : (hasBeenOffline ? "ONLINE (Reconnected)" : "ONLINE (Connected)")}</strong></span>
+                  <span className="flex items-center gap-1.5">
+                    Network: <strong className={isOffline ? "text-amber-800" : "text-emerald-700"}>{isOffline ? "OFFLINE (Airgapped / Isolated)" : (hasBeenOffline ? "ONLINE (Reconnected)" : "ONLINE (Connected)")}</strong>
+                    {isOffline && (
+                      <button
+                        type="button"
+                        onClick={() => handleSetOffline(false)}
+                        className="ml-1 rounded bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-700 transition"
+                      >
+                        ⚡ Reconnect
+                      </button>
+                    )}
+                  </span>
                   <span>Consent State: <strong className={stage3ConsentGranted ? "text-emerald-700" : "text-amber-700"}>{stage3ConsentGranted ? "Approved & Cryptographically Signed" : "Consent Withheld (Cloud Blocked)"}</strong></span>
                   <span>Cloud Mode: <strong className="text-indigo-900">{stage3Mode}</strong></span>
                 </div>
@@ -1845,8 +1861,15 @@ export default function DemoPage() {
               </div>
 
               {error && error.includes("NETWORK_OFFLINE") && (
-                <div className="rounded-lg border border-red-700 bg-red-50 p-3.5 text-xs text-slate-900 font-semibold" role="alert">
-                  {error}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-700 bg-red-50 p-3.5 text-xs text-slate-900 font-semibold" role="alert">
+                  <span>{error}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleSetOffline(false)}
+                    className="rounded bg-emerald-600 px-3 py-1 text-xs font-bold text-white hover:bg-emerald-700 transition"
+                  >
+                    ⚡ Reconnect Network & Sync Outbox
+                  </button>
                 </div>
               )}
 
@@ -1949,7 +1972,10 @@ export default function DemoPage() {
 
                   <div className="flex justify-end pt-1">
                     <button
-                      onClick={() => setActiveStage(4)}
+                      onClick={() => {
+                        setActiveStage(4);
+                        if (isOffline) handleSetOffline(false);
+                      }}
                       className="rounded bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                       Proceed to Stage 4: Decision & Solvers →
@@ -2098,7 +2124,10 @@ export default function DemoPage() {
 
                   <div className="flex justify-end pt-2">
                     <button
-                      onClick={() => setActiveStage(5)}
+                      onClick={() => {
+                        setActiveStage(5);
+                        if (isOffline) handleSetOffline(false);
+                      }}
                       className="rounded bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                       Proceed to Stage 5: Incident Replay & Twin Sync →
