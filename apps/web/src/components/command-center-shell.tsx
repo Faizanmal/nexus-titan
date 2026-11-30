@@ -226,11 +226,13 @@ export function CommandCenterShell({ children }: { children: ReactNode }) {
   return <WorkspaceContext.Provider value={{ tenantId, siteId, role: currentMembership?.role ?? null, memberships, setTenantId: selectTenant, setSiteId: selectSite }}><div className="cc-shell">
     <aside className="cc-sidebar" aria-label="Primary navigation">
       <Link href="/" className="cc-brand"><span className="cc-brand-mark" aria-hidden="true">NT</span><span><span className="cc-brand-name block">NEXUS TITAN</span><span className="cc-brand-sub block">Industrial command</span></span></Link>
-      {groups.map((group) => <div key={group}><p className="cc-nav-label">{group}</p><nav className="cc-nav" aria-label={`${group} navigation`}>
-        {ROUTES.filter((route) => route.group === group).map((route) => <Link key={route.href} href={route.href} aria-current={isActive(pathname, route.href) ? "page" : undefined}>
-          <span className="cc-nav-glyph" aria-hidden="true">{route.glyph}</span><span>{route.label}</span>{route.writeAccess && currentMembership?.role === "viewer" && <span className="cc-badge">Read only</span>}
-        </Link>)}
-      </nav></div>)}
+      <div className="cc-sidebar-groups">
+        {groups.map((group) => <div key={group} className="cc-nav-group"><p className="cc-nav-label">{group}</p><nav className="cc-nav" aria-label={`${group} navigation`}>
+          {ROUTES.filter((route) => route.group === group).map((route) => <Link key={route.href} href={route.href} aria-current={isActive(pathname, route.href) ? "page" : undefined}>
+            <span className="cc-nav-glyph" aria-hidden="true">{route.glyph}</span><span>{route.label}</span>{route.writeAccess && currentMembership?.role === "viewer" && <span className="cc-badge">Read only</span>}
+          </Link>)}
+        </nav></div>)}
+      </div>
       <div className="cc-sidebar-foot"><StatusIndicator label={currentMembership ? `${currentMembership.role} role` : "Identity"} detail={currentMembership ? "site-scoped access" : isJudgeSession ? "Judge sandbox · signed in" : identity === "loading" ? "loading" : "sign-in required"} tone={currentMembership || isJudgeSession ? "info" : "warning"} /><p className="mt-2">Synthetic demo data only; role controls are enforced by the API.</p></div>
     </aside>
 
