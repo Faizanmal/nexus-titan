@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -144,17 +145,11 @@ def audit_dependencies() -> dict[str, Any]:
     # Check pnpm audit
     try:
         pnpm_cmd = (
-            r"C:\Users\user\AppData\Roaming\npm\pnpm.cmd"
-            if sys.platform == "win32"
-            else "pnpm"
+            shutil.which("pnpm")
+            or shutil.which("pnpm.cmd")
+            or ("pnpm.cmd" if sys.platform == "win32" else "pnpm")
         )
-        if not os.path.isfile(pnpm_cmd) and sys.platform == "win32":
-            pnpm_cmd = "pnpm.cmd"
         env = os.environ.copy()
-        env["PATH"] = (
-            "C:\\Program Files\\nodejs;C:\\Users\\user\\AppData\\Roaming\\npm;"
-            + env.get("PATH", "")
-        )
         proc = subprocess.run(
             [pnpm_cmd, "audit", "--prod"],
             cwd=str(ROOT),
@@ -178,7 +173,11 @@ def audit_dependencies() -> dict[str, Any]:
 
 def audit_log_sanitization() -> dict[str, Any]:
     """Verify that evidence files and logs do not contain leaked restricted markers."""
-    evidence_dir = ROOT / "docs/evidence"
+    evidence_dir = (
+        ROOT / "docs/internal/evidence"
+        if (ROOT / "docs/internal/evidence").exists()
+        else ROOT / "docs/evidence"
+    )
     restricted_leak_pattern = re.compile(
         r"RESTRICTED_MARKER_(?!BRG|CAV|FLT|VLV|SNS|AMB|CTL|TEST|EVAL)[A-Za-z0-9_]+"
     )
@@ -425,7 +424,13 @@ def main() -> None:
         },
     }
 
-    out_file = ROOT / "docs/evidence/phase-26-security-audit.json"
+    evidence_dir = (
+        ROOT / "docs/internal/evidence"
+        if (ROOT / "docs/internal/evidence").exists()
+        else ROOT / "docs/evidence"
+    )
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    out_file = evidence_dir / "phase-26-security-audit.json"
     out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"\n[Artifact] Machine-readable security audit saved to: {out_file}")
     print("=" * 70)

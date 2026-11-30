@@ -55,8 +55,11 @@ console.log("[PASS] SBOM and permissive license compliance verified.");
 // 3. Verify Machine-Readable Security Audit Artifact
 // ---------------------------------------------------------------------------
 console.log("\n[3/6] Verifying Machine-Readable Security Audit Artifact...");
-const auditArtifactPath = path.join(ROOT, "docs/evidence/phase-26-security-audit.json");
-assert.ok(fs.existsSync(auditArtifactPath), "Security audit artifact must exist");
+const auditArtifactPath = [
+  path.join(ROOT, "docs/internal/evidence/phase-26-security-audit.json"),
+  path.join(ROOT, "docs/evidence/phase-26-security-audit.json"),
+].find(p => fs.existsSync(p));
+assert.ok(auditArtifactPath, "Security audit artifact must exist");
 const auditData = JSON.parse(fs.readFileSync(auditArtifactPath, "utf-8"));
 
 assert.equal(auditData.summary.overall_status, "PASS", "Security audit overall status must be PASS");

@@ -382,7 +382,13 @@ def main() -> None:
         "client_bundle": bundle_metrics,
     }
 
-    out_file = ROOT / "docs/evidence/phase-25-benchmark-summary.json"
+    evidence_dir = (
+        ROOT / "docs/internal/evidence"
+        if (ROOT / "docs/internal/evidence").exists()
+        else ROOT / "docs/evidence"
+    )
+    evidence_dir.mkdir(parents=True, exist_ok=True)
+    out_file = evidence_dir / "phase-25-benchmark-summary.json"
     out_file.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\n[Artifact] Machine-readable benchmarks saved to: {out_file}")
     print("=" * 70)

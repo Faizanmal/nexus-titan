@@ -7,7 +7,7 @@ export default function Home() {
       {/* Flagship Incident Demo Hero Banner */}
       <section
         aria-label="Flagship Incident Scenario Entry"
-        className="relative overflow-hidden rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/90 via-white to-slate-50 p-6 md:p-8 shadow-sm"
+        className="relative overflow-hidden rounded-xl border border-indigo-500/30 bg-indigo-50/50 p-6 md:p-8 shadow-sm"
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded bg-indigo-600 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
@@ -45,12 +45,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5 text-xs text-slate-700 pt-4 border-t border-indigo-100">
-          <div><strong className="text-indigo-900 block font-mono">Stage 1</strong> Alarm & Contradiction</div>
-          <div><strong className="text-indigo-900 block font-mono">Stage 2</strong> Offline Local AI</div>
-          <div><strong className="text-indigo-900 block font-mono">Stage 3</strong> Approved Cloud Handoff</div>
-          <div><strong className="text-indigo-900 block font-mono">Stage 4</strong> Solver & Mitigation</div>
-          <div><strong className="text-indigo-900 block font-mono">Stage 5</strong> Replay & Twin Sync</div>
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-5 text-xs text-slate-700 pt-4 border-t border-indigo-500/20">
+          <div><strong className="text-indigo-700 block font-mono">Stage 1</strong> Alarm & Contradiction</div>
+          <div><strong className="text-indigo-700 block font-mono">Stage 2</strong> Offline Local AI</div>
+          <div><strong className="text-indigo-700 block font-mono">Stage 3</strong> Approved Cloud Handoff</div>
+          <div><strong className="text-indigo-700 block font-mono">Stage 4</strong> Solver & Mitigation</div>
+          <div><strong className="text-indigo-700 block font-mono">Stage 5</strong> Replay & Twin Sync</div>
         </div>
       </section>
 

@@ -25,3 +25,6 @@ data/world-runs/
 *service-account*.json
 *.credentials.json
 service-account.json
+
+docs/temp/
+docs-internal/
